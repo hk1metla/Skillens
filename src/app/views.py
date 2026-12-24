@@ -243,7 +243,7 @@ def render_home() -> None:
                 <div class="footer-links">
                     <a href="?page=home" target="_self">Home</a>
                     <a href="?page=explore" target="_self">Explore</a>
-                    <a href="?page=login" target="_self">Login</a>
+                    <a href="?page=login" target="_self">Guest session</a>
                 </div>
             </div>
         </div>
@@ -503,65 +503,22 @@ def render_recommendations() -> None:
 
 
 def render_login() -> None:
-    active_user = st.session_state.get("active_user")
-    left, center, right = st.columns([1, 1.2, 1])
-    with center:
-        st.markdown(
-            """
-            <div class="auth-header">
-                <span class="auth-brand">Skillens</span>
-                <a class="auth-back" href="?page=home" target="_self">← Back to Home</a>
-            </div>
-            <div class="auth-title auth-center">Welcome back</div>
-            <div class="auth-subtitle auth-center">Sign in to keep your learning journey saved.</div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        if active_user:
-            st.success(f"You're signed in as {active_user}.")
-            if st.button("Sign out"):
-                st.session_state.pop("active_user", None)
-            st.markdown("</div>", unsafe_allow_html=True)
-            return
-
-        with st.form("login_form"):
-            email = st.text_input("Email")
-            password = st.text_input("Password", type="password")
-            submitted = st.form_submit_button("Sign in")
-
-        if submitted:
-            if not email or not password:
-                st.warning("Please enter both email and password.")
-            else:
-                st.session_state["active_user"] = email
-                st.success("You're signed in. Head to Explore to get started.")
-
-        st.markdown(
-            """
-            <div style="margin-top: 18px; font-size: 14px; color: #cbd5f5;">
-                Don't have an account?
-                <a class="auth-link" href="?page=signup" target="_self">Create one</a>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    st.header("Guest session")
+    st.write("Explore the catalogue directly, or choose a display name for this browser session.")
+    name = st.session_state.get("active_user")
+    if name:
+        st.write("Current display name:", name)
+        if st.button("End guest session"):
+            st.session_state.pop("active_user", None)
+            st.success("Guest session ended.")
+    else:
+        with st.form("guest_session"):
+            alias = st.text_input("Display name", max_chars=40, placeholder="Guest")
+            if st.form_submit_button("Start guest session"):
+                st.session_state["active_user"] = alias.strip() or "Guest"
+                st.success("Guest session started.")
+    st.markdown("[Explore recommendations](?page=explore)")
 
 
 def render_signup() -> None:
-    st.markdown("## Create your Skillens account")
-    st.caption("Start tracking your learning goals and feedback.")
-
-    with st.form("signup_form"):
-        name = st.text_input("Full name")
-        email = st.text_input("Email")
-        password = st.text_input("Password", type="password")
-        submitted = st.form_submit_button("Create account")
-
-    if submitted:
-        if not name or not email or not password:
-            st.warning("Please complete all fields.")
-        else:
-            st.session_state["active_user"] = email
-            st.success("Account created. You can now explore recommendations.")
-
+    render_login()

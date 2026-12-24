@@ -1,5 +1,7 @@
-# Skillens: Earlier Snapshot
+# Skillens project archive
 
-This repository preserves an earlier version of Skillens. The maintained project, setup guide and evaluation notes are in **[CM3070-Skillens](https://github.com/hk1metla/CM3070-Skillens)**.
+The [maintained Skillens repository](https://github.com/hk1metla/CM3070-Skillens) contains the current Streamlit app, installation guide and ranking experiments.
 
-For the broader project portfolio, visit [Shahzaib Naeem’s profile](https://github.com/hk1metla). This snapshot is retained for source history; it is not a separate validated implementation or current benchmark release.
+This earlier version uses a small demonstration catalogue. The guest screen stores an optional display name for the browser session only. The [original snapshot](https://github.com/hk1metla/Skillens/tree/191fcc8b8c8851b7670b6223c29b2903e2bf4327) preserves the earlier interface.
+
+Use the [OULAD evaluation guide](https://github.com/hk1metla/CM3070-Skillens/tree/main/evaluation) for the data requirements, candidate policies and results.
